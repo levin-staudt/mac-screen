@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let store = ScreenStore()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        store.updates.checks.schedule()
         // Wait for the menu bar app to finish launching before presenting a modal alert.
         Task { @MainActor in
             guard FirstLaunch.requestLoginItem(status: store.login, ask: confirmLoginItem) else { return }

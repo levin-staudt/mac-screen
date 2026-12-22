@@ -32,7 +32,11 @@
 
 ## Updates
 
-Ab Version 1.1 findest du **Nach Updates suchen …** im Menü **…**. Erst beim Anklicken fragt Mac Screen den neuesten stabilen Release auf GitHub ab. Wenn eine neuere Version verfügbar ist, kannst du die Änderungen lesen und **Installieren und neu starten** wählen. Dabei endet eine laufende Wachhalte-Sitzung. Deine Einstellungen bleiben erhalten.
+Ab Version 1.2 sucht Mac Screen standardmäßig alle 24 Stunden auf GitHub nach der neuesten stabilen Version. War die App beendet oder der Mac im Ruhezustand, holt sie eine fällige Suche beim nächsten Start oder Aufwachen nach. Unter **… → Einstellungen → Täglich nach Updates suchen** kannst du die Automatik ausschalten und den Zeitpunkt der letzten erfolgreichen Suche sehen.
+
+Bei einer neuen Version erscheint oben im Menü ein **Update**-Hinweis. Klicke darauf, um die Änderungen anzusehen. Erst mit **Installieren und neu starten** wird das Update geladen und installiert. Dabei endet eine laufende Wachhalte-Sitzung. Deine Einstellungen bleiben erhalten.
+
+Über **… → Nach Updates suchen …** kannst du weiterhin jederzeit manuell prüfen. Damit beginnt der 24-Stunden-Abstand von vorn, auch wenn GitHub nicht erreichbar war.
 
 Die App prüft die Ed25519-Signatur des ZIPs vor dem Entpacken. Eine fehlende oder ungültige Signatur verhindert die Installation. Das Update benötigt Schreibzugriff auf den Installationsordner. Wenn du noch Version 1.0 hast, [lade die aktuelle App einmal manuell herunter](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip).
 

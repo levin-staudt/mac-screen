@@ -40,6 +40,17 @@ struct ControlPanel: View {
                 .font(.title3.weight(.semibold))
             Spacer()
             if !details {
+                if let release = store.updates.checks.available {
+                    Button {
+                        store.updates.showAvailable()
+                    } label: {
+                        Label("Update \(release.version)", systemImage: "arrow.down.circle.fill")
+                            .lineLimit(1)
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.tint)
+                    .help("Verfügbare Version anzeigen")
+                }
                 Menu {
                     Button("Einstellungen …", systemImage: "gearshape") { settings = true }
                         .keyboardShortcut(",")

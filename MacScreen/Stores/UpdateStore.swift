@@ -7,7 +7,8 @@ final class UpdateStore {
         case idle, checking, current, available(UpdateRelease), downloading, restarting, failed(String)
     }
 
-    let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
+    let checks = UpdateChecks(current: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
+    var current: String { checks.current }
     private(set) var state: State = .idle
 
     var visible: Bool {
@@ -26,12 +27,18 @@ final class UpdateStore {
         if !busy { state = .idle }
     }
 
+    func showAvailable() {
+        if !busy, let release = checks.available {
+            state = .available(release)
+        }
+    }
+
     func check() {
         guard !busy else { return }
         state = .checking
         Task {
             do {
-                if let release = try await UpdateInstaller.check(current: current) {
+                if let release = try await checks.request().value {
                     state = .available(release)
                 } else {
                     state = .current

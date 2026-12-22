@@ -58,6 +58,7 @@ final class ScreenStore: NSObject {
 
     @objc private func reconfigure() {
         power.schedule()
+        updates.checks.schedule()
         settling?.cancel()
         settling = Task { [weak self] in
             do { try await Task.sleep(for: .milliseconds(750)) } catch { return }

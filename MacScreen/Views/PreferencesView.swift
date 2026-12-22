@@ -17,6 +17,8 @@ struct PreferencesView: View {
     var body: some View {
         ControlGroupBox {
             LoginItemRow(store: store)
+            Divider()
+            UpdateCheckRow(checks: store.updates.checks)
         }
         ControlGroupBox {
             HStack(spacing: 10) {
@@ -93,6 +95,27 @@ private struct LoginItemRow: View {
                 .font(.callout)
             }
             if let error = store.loginError { Notice(text: error) }
+        }
+    }
+}
+
+private struct UpdateCheckRow: View {
+    @Bindable var checks: UpdateChecks
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                RowLabel(title: "Täglich nach Updates suchen", symbol: "arrow.triangle.2.circlepath")
+                Spacer()
+                Toggle("Täglich nach Updates suchen", isOn: $checks.automatic)
+                    .toggleStyle(.switch).labelsHidden()
+                    .help("GitHub einmal täglich prüfen. Updates werden nur auf Wunsch installiert.")
+            }
+            if checks.automatic, let date = checks.lastSuccess {
+                Text("Zuletzt geprüft am \(date, format: .dateTime.day().month().hour().minute())")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .padding(.leading, 26)
+            }
         }
     }
 }
