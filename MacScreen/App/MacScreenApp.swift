@@ -5,11 +5,30 @@ import SwiftUI
 struct MacScreenApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
+    private static let menuIcon: NSImage = {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            let outline = NSBezierPath(roundedRect: NSRect(x: 1.25, y: 5.25, width: 15.5, height: 10.5),
+                                       xRadius: 1.75, yRadius: 1.75)
+            outline.move(to: NSPoint(x: 9, y: 5.25))
+            outline.line(to: NSPoint(x: 9, y: 2.25))
+            outline.move(to: NSPoint(x: 5.75, y: 2.25))
+            outline.line(to: NSPoint(x: 12.25, y: 2.25))
+            outline.lineWidth = 1.5
+            outline.lineCapStyle = .round
+            NSColor.black.setStroke()
+            outline.stroke()
+            return true
+        }
+        image.isTemplate = true
+        return image
+    }()
+
     var body: some Scene {
         MenuBarExtra {
             ControlPanel(store: delegate.store, showPreferences: delegate.showPreferences)
         } label: {
-            Label("Mac Screen", systemImage: "display")
+            Image(nsImage: Self.menuIcon)
+                .accessibilityLabel("Mac Screen")
         }
         .menuBarExtraStyle(.window)
     }
