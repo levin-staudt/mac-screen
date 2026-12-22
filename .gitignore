@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+dist/
+xcuserdata/
+*.xcuserstate
+
+# Local editor configuration
+.codex/
