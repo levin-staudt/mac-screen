@@ -25,7 +25,7 @@
 
 1. [Mac-Screen.zip herunterladen](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip), entpacken und **Mac Screen** in den Ordner **Programme** ziehen.
 2. Öffne die App und entscheide, ob sie bei der Anmeldung starten soll. Unter **… → Einstellungen → Allgemein** kannst du **Bei Anmeldung starten** jederzeit ändern.
-3. Klicke in der Menüleiste auf die **Sonne am Horizont**. Bei aktivem Timer siehst du dort eine **Tasse**. Die App hat kein Dock-Symbol.
+3. Klicke in der Menüleiste auf den **Monitor**. Ob ein Timer läuft, siehst du im Menü unter **Mac wachhalten**. Die App hat kein Dock-Symbol.
 
 > [!IMPORTANT]
 > Die App ist lokal signiert und nicht von Apple notarisiert. macOS kann den ersten Start blockieren. Lies in diesem Fall [Apples Hinweise zum sicheren Öffnen von Apps](https://support.apple.com/de-de/102445). Alternativ kannst du Mac Screen [aus dem Quellcode bauen](#selbst-bauen).

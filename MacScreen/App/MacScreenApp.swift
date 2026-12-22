@@ -9,7 +9,7 @@ struct MacScreenApp: App {
         MenuBarExtra {
             ControlPanel(store: delegate.store, showPreferences: delegate.showPreferences)
         } label: {
-            Label("Mac Screen", systemImage: delegate.store.power.active ? "cup.and.saucer.fill" : "sun.horizon.fill")
+            Label("Mac Screen", systemImage: "display")
         }
         .menuBarExtraStyle(.window)
     }
