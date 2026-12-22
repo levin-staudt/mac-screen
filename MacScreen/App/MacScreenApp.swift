@@ -5,14 +5,15 @@ import SwiftUI
 struct MacScreenApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
+    // Shared menu bar grid: 16 pt canvas, 14 pt optical width, 1.5 pt round strokes.
     private static let menuIcon: NSImage = {
-        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
-            let outline = NSBezierPath(roundedRect: NSRect(x: 1.25, y: 5.25, width: 15.5, height: 10.5),
+        let image = NSImage(size: NSSize(width: 16, height: 16), flipped: false) { _ in
+            let outline = NSBezierPath(roundedRect: NSRect(x: 1.75, y: 5.25, width: 12.5, height: 8.5),
                                        xRadius: 1.75, yRadius: 1.75)
-            outline.move(to: NSPoint(x: 9, y: 5.25))
-            outline.line(to: NSPoint(x: 9, y: 2.25))
-            outline.move(to: NSPoint(x: 5.75, y: 2.25))
-            outline.line(to: NSPoint(x: 12.25, y: 2.25))
+            outline.move(to: NSPoint(x: 8, y: 5.25))
+            outline.line(to: NSPoint(x: 8, y: 2.25))
+            outline.move(to: NSPoint(x: 5.25, y: 2.25))
+            outline.line(to: NSPoint(x: 10.75, y: 2.25))
             outline.lineWidth = 1.5
             outline.lineCapStyle = .round
             NSColor.black.setStroke()
@@ -20,6 +21,7 @@ struct MacScreenApp: App {
             return true
         }
         image.isTemplate = true
+        image.accessibilityDescription = "Mac Screen"
         return image
     }()
 
