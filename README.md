@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="MacScreen/Assets.xcassets/AppIcon.appiconset/icon_128@2x.png" width="100" alt="">
+  <img src="docs/images/icon.png" width="100" alt="">
   <h1>Mac Screen</h1>
   <p>Abends wärmeres Licht. Ein wacher Mac, solange du ihn brauchst.<br>Beides direkt in der macOS-Menüleiste.</p>
   <a href="https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip"><img src="docs/images/download.svg" width="258" height="46" alt="Mac Screen für macOS herunterladen (ZIP)"></a>
@@ -24,19 +24,23 @@
 ## Installation
 
 1. [Mac-Screen.zip herunterladen](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip), entpacken und **Mac Screen** in den Ordner **Programme** ziehen.
-2. Öffne die App und entscheide, ob sie bei der Anmeldung starten soll. Du kannst das später unter **… → Einstellungen** ändern.
+2. Öffne die App und entscheide, ob sie bei der Anmeldung starten soll. Unter **… → Einstellungen → Allgemein** kannst du **Bei Anmeldung starten** jederzeit ändern.
 3. Klicke in der Menüleiste auf die **Sonne am Horizont**. Bei aktivem Timer siehst du dort eine **Tasse**. Die App hat kein Dock-Symbol.
 
 > [!IMPORTANT]
 > Die App ist lokal signiert und nicht von Apple notarisiert. macOS kann den ersten Start blockieren. Lies in diesem Fall [Apples Hinweise zum sicheren Öffnen von Apps](https://support.apple.com/de-de/102445). Alternativ kannst du Mac Screen [aus dem Quellcode bauen](#selbst-bauen).
 
-## Updates
+## Einstellungen und Updates
 
-Ab Version 1.2 sucht Mac Screen standardmäßig alle 24 Stunden auf GitHub nach der neuesten stabilen Version. War die App beendet oder der Mac im Ruhezustand, holt sie eine fällige Suche beim nächsten Start oder Aufwachen nach. Unter **… → Einstellungen → Täglich nach Updates suchen** kannst du die Automatik ausschalten und den Zeitpunkt der letzten erfolgreichen Suche sehen.
+Unter **… → Einstellungen** findest du Autostart, Standort und Updates in einem eigenen Fenster. Mit **Nach Updates suchen …** prüfst du direkt, ob es eine neue Version gibt. Der Befehl ist auch über das **…**-Menü erreichbar.
+
+<p align="center">
+  <img src="docs/images/settings.png" width="480" alt="Mac Screen – Einstellungen mit Autostart, Standort für die Sonnenzeiten, täglicher Update-Suche und Zeitpunkt der letzten Prüfung">
+</p>
+
+Mac Screen prüft standardmäßig alle 24 Stunden die neueste stabile Version auf GitHub. Eine fällige Suche holt die App beim nächsten Start oder Aufwachen nach. Du kannst **Täglich nach Updates suchen** ausschalten und weiterhin manuell suchen. Jede manuelle Suche startet den 24-Stunden-Abstand neu, auch wenn GitHub nicht erreichbar war.
 
 Bei einer neuen Version erscheint oben im Menü ein **Update**-Hinweis. Klicke darauf, um die Änderungen anzusehen. Erst mit **Installieren und neu starten** wird das Update geladen und installiert. Dabei endet eine laufende Wachhalte-Sitzung. Deine Einstellungen bleiben erhalten.
-
-Über **… → Nach Updates suchen …** kannst du weiterhin jederzeit manuell prüfen. Damit beginnt der 24-Stunden-Abstand von vorn, auch wenn GitHub nicht erreichbar war.
 
 Die App prüft die Ed25519-Signatur des ZIPs vor dem Entpacken. Eine fehlende oder ungültige Signatur verhindert die Installation. Das Update benötigt Schreibzugriff auf den Installationsordner. Wenn du noch Version 1.0 hast, [lade die aktuelle App einmal manuell herunter](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip).
 

@@ -4,17 +4,12 @@ import Observation
 @MainActor @Observable
 final class UpdateStore {
     enum State {
-        case idle, checking, current, available(UpdateRelease), downloading, restarting, failed(String)
+        case idle, checking, current, downloading, restarting, failed(String)
     }
 
     let checks = UpdateChecks(current: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
     var current: String { checks.current }
     private(set) var state: State = .idle
-
-    var visible: Bool {
-        if case .idle = state { return false }
-        return true
-    }
 
     var busy: Bool {
         switch state {
@@ -27,22 +22,13 @@ final class UpdateStore {
         if !busy { state = .idle }
     }
 
-    func showAvailable() {
-        if !busy, let release = checks.available {
-            state = .available(release)
-        }
-    }
-
     func check() {
         guard !busy else { return }
         state = .checking
         Task {
             do {
-                if let release = try await checks.request().value {
-                    state = .available(release)
-                } else {
-                    state = .current
-                }
+                let release = try await checks.request().value
+                state = release == nil ? .current : .idle
             } catch {
                 state = .failed(error.localizedDescription)
             }
@@ -65,7 +51,7 @@ final class UpdateStore {
     }
 
     func install(from store: ScreenStore) {
-        guard case .available(let release) = state else { return }
+        guard !busy, let release = checks.available else { return }
         state = .downloading
         Task {
             do {

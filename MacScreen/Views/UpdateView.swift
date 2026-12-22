@@ -5,48 +5,48 @@ struct UpdateView: View {
     private var updates: UpdateStore { store.updates }
 
     var body: some View {
-        ControlGroupBox {
-            HStack(spacing: 10) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable().frame(width: 44, height: 44)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Mac Screen").font(.headline)
-                    Text("Installierte Version \(updates.current)")
-                        .font(.callout).foregroundStyle(.secondary)
-                }
-                Spacer()
-                if updates.busy { ProgressView().controlSize(.small) }
+        @Bindable var checks = updates.checks
+        Section {
+            Toggle(isOn: $checks.automatic) {
+                Label("Täglich nach Updates suchen", systemImage: "arrow.triangle.2.circlepath")
             }
-            Divider()
-            switch updates.state {
-            case .idle: EmptyView()
-            case .checking: Text("Auf GitHub nach Updates suchen …")
-            case .downloading: Text("Update laden und Signatur prüfen …")
-            case .restarting: Text("Mac Screen wird neu gestartet …")
-            case .current:
-                Label("Mac Screen ist auf dem neuesten Stand.", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.primary, .green)
-            case .available(let release):
-                Text("Version \(release.version) ist verfügbar.").font(.headline)
-                Link("Änderungen auf GitHub ansehen", destination: release.notes)
-                if store.power.active {
-                    Notice(text: "Beim Neustart endet die laufende Wachhalte-Sitzung.")
+            .toggleStyle(.switch)
+            LabeledContent("Version \(updates.current)") {
+                if updates.busy { ProgressView().controlSize(.small) }
+                Button("Nach Updates suchen …") { updates.check() }
+                    .disabled(updates.busy)
+            }
+            if let release = checks.available, !updates.busy {
+                VStack(alignment: .leading, spacing: 8) {
+                    Link("Änderungen in Version \(release.version) auf GitHub", destination: release.notes)
+                    if store.power.active {
+                        Notice(text: "Beim Neustart endet die laufende Wachhalte-Sitzung.")
+                    }
+                    Button("Installieren und neu starten") { updates.install(from: store) }
+                        .buttonStyle(.borderedProminent)
                 }
-                Button {
-                    updates.install(from: store)
-                } label: {
-                    Text("Installieren und neu starten").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent).controlSize(.large)
-            case .failed(let reason):
+            }
+            if case .failed(let reason) = updates.state {
                 Notice(text: reason)
-                HStack {
-                    Link("GitHub-Releases", destination: UpdateRelease.repository)
-                    Spacer()
-                    Button("Erneut suchen") { updates.check() }
+                Link("GitHub-Releases", destination: UpdateRelease.repository)
+            }
+        } header: {
+            Text("Updates")
+        } footer: {
+            VStack(alignment: .leading, spacing: 3) {
+                switch updates.state {
+                case .downloading: Text("Update laden und Signatur prüfen …")
+                case .restarting: Text("Mac Screen wird neu gestartet …")
+                case .current where checks.available == nil:
+                    Text("Mac Screen ist auf dem neuesten Stand.")
+                default: EmptyView()
+                }
+                if let date = checks.lastSuccess {
+                    Text("Zuletzt geprüft am \(date, format: .dateTime.day().month().hour().minute())")
+                } else {
+                    Text("Die Suche prüft GitHub. Du entscheidest, ob du ein Update lädst.")
                 }
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
 }

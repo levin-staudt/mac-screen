@@ -7,7 +7,7 @@ struct MacScreenApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            ControlPanel(store: delegate.store)
+            ControlPanel(store: delegate.store, showPreferences: delegate.showPreferences)
         } label: {
             Label("Mac Screen", systemImage: delegate.store.power.active ? "cup.and.saucer.fill" : "sun.horizon.fill")
         }
@@ -16,8 +16,33 @@ struct MacScreenApp: App {
 }
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let store = ScreenStore()
+
+    private var preferencesWindow: NSWindow?
+
+    func showPreferences() {
+        NSApp.activate()
+        if let preferencesWindow {
+            preferencesWindow.makeKeyAndOrderFront(nil)
+            return
+        }
+        let controller = NSHostingController(rootView: PreferencesView(store: store))
+        controller.sizingOptions = [.preferredContentSize]
+        let window = NSWindow(contentViewController: controller)
+        window.title = "Mac Screen – Einstellungen"
+        window.styleMask = [.titled, .closable]
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        window.center()
+        preferencesWindow = window
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        preferencesWindow = nil
+        store.updates.close()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         store.updates.checks.schedule()
@@ -38,9 +63,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func confirmLoginItem() -> Bool {
         let alert = NSAlert()
-        alert.messageText = "Mac Screen beim Anmelden starten?"
+        alert.messageText = "Mac Screen bei Anmeldung starten?"
         alert.informativeText = "So ist Mac Screen nach jeder Anmeldung direkt in der Menüleiste verfügbar. Du kannst das später in den Einstellungen ändern."
-        alert.addButton(withTitle: "Beim Anmelden starten")
+        alert.addButton(withTitle: "Bei Anmeldung starten")
         alert.addButton(withTitle: "Nein, danke").keyEquivalent = "\u{1b}"
         NSApp.activate()
         return alert.runModal() == .alertFirstButtonReturn

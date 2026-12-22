@@ -2,104 +2,65 @@ import SwiftUI
 
 struct ControlPanel: View {
     let store: ScreenStore
-    @State private var settings = false
-
-    private var details: Bool { settings || store.updates.visible }
+    let showPreferences: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
             header
-            if store.updates.visible {
-                UpdateView(store: store)
-            } else if settings {
-                PreferencesView(store: store)
-            } else {
-                FilterSection(store: store, settings: $settings)
-                PowerSection(store: store)
-            }
+            FilterSection(store: store, showPreferences: showPreferences)
+            PowerSection(store: store)
         }
         .padding(12)
         .frame(width: 354)
         .onAppear { store.opened() }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            store.refreshLogin()
-        }
     }
 
     private var header: some View {
         HStack(spacing: 8) {
-            if details {
-                action("Zurück", symbol: "chevron.left") {
-                    settings = false
-                    store.updates.close()
-                }
-                .keyboardShortcut(.cancelAction)
-                .disabled(store.updates.busy)
-            }
-            Text(store.updates.visible ? "Softwareupdate" : settings ? "Einstellungen" : "Mac Screen")
-                .font(.title3.weight(.semibold))
+            Text("Mac Screen").font(.title3.weight(.semibold))
             Spacer()
-            if !details {
-                if let release = store.updates.checks.available {
-                    Button {
-                        store.updates.showAvailable()
-                    } label: {
-                        Label("Update \(release.version)", systemImage: "arrow.down.circle.fill")
-                            .lineLimit(1)
-                    }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.tint)
-                    .help("Verfügbare Version anzeigen")
+            if let release = store.updates.checks.available {
+                Button(action: showPreferences) {
+                    Label("Update \(release.version)", systemImage: "arrow.down.circle.fill")
+                        .lineLimit(1)
                 }
-                Menu {
-                    Button("Einstellungen …", systemImage: "gearshape") { settings = true }
-                        .keyboardShortcut(",")
-                    Button("Nach Updates suchen …", systemImage: "arrow.triangle.2.circlepath") {
-                        store.updates.check()
-                    }
-                    Divider()
-                    Button("Mac Screen beenden") { NSApplication.shared.terminate(nil) }
-                        .keyboardShortcut("q")
-                } label: {
-                    Label("Weitere Optionen", systemImage: "ellipsis.circle")
-                        .labelStyle(.iconOnly)
-                        .font(.system(size: 18))
-                        .frame(width: 28, height: 28)
-                        .contentShape(Rectangle())
-                }
-                .menuStyle(.borderlessButton)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .help("Weitere Optionen")
+                .buttonStyle(.borderless)
+                .foregroundStyle(.tint)
+                .help("Verfügbare Version anzeigen")
             }
+            Menu {
+                Button("Einstellungen …", systemImage: "gearshape", action: showPreferences)
+                    .keyboardShortcut(",")
+                Button("Nach Updates suchen …", systemImage: "arrow.triangle.2.circlepath") {
+                    store.updates.check()
+                    showPreferences()
+                }
+                .disabled(store.updates.busy)
+                Divider()
+                Button("Mac Screen beenden") { NSApplication.shared.terminate(nil) }
+                    .keyboardShortcut("q")
+                    .disabled(store.updates.busy)
+            } label: {
+                Label("Weitere Optionen", systemImage: "ellipsis.circle")
+                    .labelStyle(.iconOnly)
+                    .font(.system(size: 18))
+                    .frame(width: 28, height: 28)
+                    .contentShape(Rectangle())
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help("Weitere Optionen")
         }
-        .padding(.leading, details ? 2 : 6)
+        .padding(.leading, 6)
         .padding(.trailing, 2)
         .padding(.bottom, 2)
-    }
-
-    @ViewBuilder
-    private func action(_ title: String, symbol: String, perform: @escaping () -> Void) -> some View {
-        let button = Button(action: perform) {
-            Label(title, systemImage: symbol)
-                .labelStyle(.iconOnly)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color(nsColor: .labelColor))
-                .frame(width: 20, height: 20)
-        }
-        .help(title)
-        .buttonBorderShape(.circle)
-        if #available(macOS 26, *) {
-            button.buttonStyle(.glass)
-        } else {
-            button.buttonStyle(.bordered)
-        }
     }
 }
 
 private struct FilterSection: View {
     @Bindable var store: ScreenStore
-    @Binding var settings: Bool
+    let showPreferences: () -> Void
 
     private var temperature: Binding<Double> {
         Binding(get: { store.prefs.temperature }, set: { value in
@@ -139,7 +100,7 @@ private struct FilterSection: View {
                 Image(systemName: "sun.max.fill").foregroundStyle(.secondary)
             }
             Divider()
-            Button { settings = true } label: {
+            Button(action: showPreferences) {
                 SolarRow(cycle: store.solar, place: store.prefs.place)
             }
             .buttonStyle(.plain)

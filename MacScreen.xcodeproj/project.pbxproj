@@ -20,9 +20,9 @@
 		599F3B8005973FFEE3DBA111 /* ColorCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF3FAF05D5286472ED7BBBD /* ColorCurve.swift */; };
 		6503DC86D9FF0108847FD1CC /* ControlPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C12D36AC45E92A1D1C11C10 /* ControlPanel.swift */; };
 		6A22B4B6B6CF18F79D32B0E5 /* UpdateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC30BA4D219F4F0EAB55F453 /* UpdateTests.swift */; };
-		71A214704965062A6E78993D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A69E9D2F819BCAD0B419C294 /* Assets.xcassets */; };
 		7DAD3B2A3617C359B45597FF /* UpdateInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89079773B623E49E02D33AAC /* UpdateInstaller.swift */; };
 		861BD6C844481685982D912B /* FirstLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD960A6548D644173BEF94FB /* FirstLaunchTests.swift */; };
+		8883D1B8D311325F1A488108 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = FC5C5DE3829F9EB0662EAEAC /* AppIcon.icon */; };
 		8CC3D2A74B423B6AA476B73E /* UpdateChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4319FF0ED56F9AE0CC59EF9 /* UpdateChecks.swift */; };
 		9FD127F2ED7FFD29DD1508B3 /* DisplayFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99268B852648F9366A8533B4 /* DisplayFilter.swift */; };
 		B5119567EC98E13FE2B92651 /* FirstLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9061F26548769A6AC8D48DF1 /* FirstLaunch.swift */; };
@@ -59,13 +59,13 @@
 		9061F26548769A6AC8D48DF1 /* FirstLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstLaunch.swift; sourceTree = "<group>"; };
 		99268B852648F9366A8533B4 /* DisplayFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayFilter.swift; sourceTree = "<group>"; };
 		A32DCA312DB58377AE29F80A /* MacScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A69E9D2F819BCAD0B419C294 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BE88B663AE15B0F1B2086AD4 /* UpdatePublicKey.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = UpdatePublicKey.txt; sourceTree = "<group>"; };
 		CD960A6548D644173BEF94FB /* FirstLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstLaunchTests.swift; sourceTree = "<group>"; };
 		E34EC702081349D6E703AF0B /* ScreenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenStore.swift; sourceTree = "<group>"; };
 		E4319FF0ED56F9AE0CC59EF9 /* UpdateChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecks.swift; sourceTree = "<group>"; };
 		F1B7C2FA576E050712BC4DFC /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		FC30BA4D219F4F0EAB55F453 /* UpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateTests.swift; sourceTree = "<group>"; };
+		FC5C5DE3829F9EB0662EAEAC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -135,7 +135,7 @@
 		C7267C244548F8A809B2E8F6 /* MacScreen */ = {
 			isa = PBXGroup;
 			children = (
-				A69E9D2F819BCAD0B419C294 /* Assets.xcassets */,
+				FC5C5DE3829F9EB0662EAEAC /* AppIcon.icon */,
 				BE88B663AE15B0F1B2086AD4 /* UpdatePublicKey.txt */,
 				2F7E8793E8C492454A21038F /* App */,
 				77E8DFE83467BE32AC69892F /* Models */,
@@ -244,7 +244,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				71A214704965062A6E78993D /* Assets.xcassets in Resources */,
+				8883D1B8D311325F1A488108 /* AppIcon.icon in Resources */,
 				45D08449D1E63F2F94CCC9D4 /* UpdatePublicKey.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -369,7 +369,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -383,7 +383,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -465,7 +465,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -485,7 +485,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
