@@ -19,6 +19,7 @@ struct SolarCycle {
         let rising: Bool
     }
     let next: Event?
+    let isNight: Bool
     let warmth: Double
     let refresh: Date
 
@@ -28,6 +29,7 @@ struct SolarCycle {
         let today = Self.events(day, place)
         let events = Self.events(day - 1, place).events + today.events + Self.events(day + 1, place).events
         next = events.first { $0.date > now }
+        isNight = today.polarNight ?? (now < today.events[0].date || now >= today.events[1].date)
         let halfTransition = 900.0
         if let nearest = events.min(by: { abs($0.date.timeIntervalSince(now)) < abs($1.date.timeIntervalSince(now)) }),
            abs(nearest.date.timeIntervalSince(now)) < halfTransition {
@@ -35,14 +37,17 @@ struct SolarCycle {
             warmth = nearest.rising ? 1 - progress : progress
             refresh = min(now.addingTimeInterval(15), nearest.date.addingTimeInterval(halfTransition))
         } else {
-            if let polarNight = today.polarNight {
-                warmth = polarNight ? 1 : 0
-            } else {
-                warmth = today.events[0].date <= now && now < today.events[1].date ? 0 : 1
-            }
+            warmth = isNight ? 1 : 0
             refresh = min(next?.date.addingTimeInterval(-halfTransition + 1) ?? .distantFuture,
                           now.addingTimeInterval(12 * 3600))
         }
+    }
+
+    // The filter fades over 30 minutes. Appearance switches at the actual event.
+    func nextRefresh(filter: Bool, appearance: Bool) -> Date? {
+        guard filter || appearance else { return nil }
+        guard appearance, let next else { return refresh }
+        return filter ? min(refresh, next.date) : next.date
     }
 
     private static func events(_ day: Double, _ place: Place) -> (events: [Event], polarNight: Bool?) {

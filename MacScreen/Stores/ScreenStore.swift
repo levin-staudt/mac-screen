@@ -6,6 +6,13 @@ import ServiceManagement
 final class ScreenStore: NSObject {
     let updates = UpdateStore()
     let power = PowerSession()
+    let appearance = AppearanceAutomation()
+    var automaticAppearance = UserDefaults.standard.bool(forKey: "automaticAppearance") {
+        didSet {
+            UserDefaults.standard.set(automaticAppearance, forKey: "automaticAppearance")
+            refresh()
+        }
+    }
     let location = LocationRequest()
     private let filter = DisplayFilter()
     private(set) var solar: SolarCycle
@@ -79,13 +86,20 @@ final class ScreenStore: NSObject {
         solar = SolarCycle(now: .now, place: prefs.place)
         fluxRunning = !NSRunningApplication.runningApplications(withBundleIdentifier: "org.herf.Flux").isEmpty
         filterError = filter.update(kelvin: fluxRunning ? 6500 : effectiveTemperature)
-        guard prefs.mode == .solar && !fluxRunning else { return }
-        let next = Timer(fire: solar.refresh, interval: 0, repeats: false) { [weak self] _ in
+        appearance.update(for: solar, enabled: automaticAppearance)
+        guard let date = solar.nextRefresh(filter: prefs.mode == .solar && !fluxRunning,
+                                           appearance: automaticAppearance) else { return }
+        let next = Timer(fire: date, interval: 0, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.refresh() }
         }
         next.tolerance = 1
         RunLoop.main.add(next, forMode: .common)
         timer = next
+    }
+
+    func retryAppearance() {
+        appearance.stop()
+        refresh()
     }
 
     func refreshLogin() {
@@ -122,6 +136,7 @@ final class ScreenStore: NSObject {
     func shutdown() {
         settling?.cancel()
         timer?.invalidate()
+        appearance.stop()
         power.stop()
         filter.restore()
     }

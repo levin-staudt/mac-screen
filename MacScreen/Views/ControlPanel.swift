@@ -105,6 +105,17 @@ private struct FilterSection: View {
             }
             .buttonStyle(.plain)
             .help("Sonnenzeiten für \(store.prefs.place.name) · Standort ändern")
+            HStack {
+                RowLabel(title: "Dunkelmodus bei Sonnenuntergang", symbol: "moon")
+                Spacer(minLength: 4)
+                Toggle("Dunkelmodus bei Sonnenuntergang", isOn: $store.automaticAppearance)
+                    .toggleStyle(.switch).controlSize(.small).labelsHidden()
+            }
+            .help("Stellt macOS bei Sonnenuntergang auf Dunkel und bei Sonnenaufgang auf Hell.")
+            if store.appearance.error != nil {
+                Button("Erscheinungsbild konnte nicht geändert werden – Einstellungen öffnen …", action: showPreferences)
+                    .buttonStyle(.link).font(.callout)
+            }
             if store.prefs.mode == .solar && !store.fluxRunning {
                 HStack {
                     RowLabel(title: "Aktuelle Temperatur", symbol: "thermometer.medium")

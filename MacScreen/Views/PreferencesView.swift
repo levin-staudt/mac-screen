@@ -2,13 +2,15 @@ import ServiceManagement
 import SwiftUI
 
 struct PreferencesView: View {
-    let store: ScreenStore
+    @Bindable var store: ScreenStore
     @State private var manual = false
 
     private var formHeight: CGFloat {
-        if case .failed = store.updates.state { return 580 }
-        if store.updates.checks.available != nil { return store.power.active ? 560 : 525 }
-        return 455
+        var height: CGFloat = 495
+        if case .failed = store.updates.state { height += 125 }
+        else if store.updates.checks.available != nil { height += store.power.active ? 105 : 70 }
+        if store.appearance.error != nil { height += 90 }
+        return min(height, (NSScreen.main?.visibleFrame.height ?? 800) - 80)
     }
 
     var body: some View {
@@ -40,10 +42,24 @@ struct PreferencesView: View {
                 }
                 .disabled(store.location.pending)
                 if let error = store.location.error { Notice(text: error) }
+                Toggle(isOn: $store.automaticAppearance) {
+                    Label("Dunkelmodus bei Sonnenuntergang", systemImage: "moon.fill")
+                }
+                .toggleStyle(.switch)
+                if let error = store.appearance.error {
+                    Notice(text: error.localizedDescription)
+                    HStack {
+                        if error == .permission {
+                            Link("Automation öffnen …", destination: URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Automation")!)
+                        }
+                        Spacer()
+                        Button("Erneut versuchen", action: store.retryAppearance)
+                    }
+                }
             } header: {
                 Text("Sonnenzeiten")
             } footer: {
-                Text("Die Automatik nutzt die Sonnenzeiten an deinem Standort. Deine Koordinaten bleiben auf diesem Mac.")
+                Text("Mac Screen schaltet macOS bei Sonnenuntergang auf Dunkel und bei Sonnenaufgang auf Hell. Die Sonnenzeiten werden lokal berechnet.")
             }
             UpdateView(store: store)
         }

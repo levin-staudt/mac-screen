@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/images/icon.png" width="100" alt="">
   <h1>Mac Screen</h1>
-  <p>Abends wärmeres Licht. Ein wacher Mac, solange du ihn brauchst.<br>Beides direkt in der macOS-Menüleiste.</p>
+  <p>Abends wärmeres Licht und Dunkelmodus. Ein wacher Mac, solange du ihn brauchst.<br>Direkt in der macOS-Menüleiste.</p>
   <a href="https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip"><img src="docs/images/download.svg" width="258" height="46" alt="Mac Screen für macOS herunterladen (ZIP)"></a>
   <p>macOS 14 oder neuer · Apple Silicon und Intel · Deutsch<br>
     <a href="https://github.com/levin-staudt/mac-screen/releases/latest">Release und Prüfsumme</a> ·
@@ -17,6 +17,7 @@
 | Wenn du … | So stellst du es ein |
 | --- | --- |
 | abends in wärmerem Licht lesen möchtest | Wähle **Automatisch** und stell die gewünschte Nachttemperatur ein. Bei Sonnenuntergang wird das Bild über 30 Minuten wärmer, bei Sonnenaufgang wieder neutral. |
+| macOS nachts im Dunkelmodus nutzen möchtest | Aktiviere **Dunkelmodus bei Sonnenuntergang**. Bei Sonnenaufgang wechselt macOS zurück zu Hell. |
 | die Farben selbst bestimmen möchtest | Wähle **Manuell** und verschiebe den Regler zwischen 2000 und 6500 Kelvin. **Aus** stellt die ursprünglichen Farbkurven wieder her. |
 | einen langen Export laufen lässt | Wähle eine **Dauer** von 15 Minuten bis 8 Stunden oder **Unbegrenzt** und aktiviere **Mac wachhalten**. Das Display darf sich dabei ausschalten. |
 | etwas präsentierst | Aktiviere zusätzlich **Auch Display wachhalten**. Du kannst diese Option ändern, ohne den Timer neu zu starten. |
@@ -32,10 +33,10 @@
 
 ## Einstellungen und Updates
 
-Unter **… → Einstellungen** findest du Autostart, Standort und Updates in einem eigenen Fenster. Mit **Nach Updates suchen …** prüfst du direkt, ob es eine neue Version gibt. Der Befehl ist auch über das **…**-Menü erreichbar.
+Unter **… → Einstellungen** findest du Autostart, Standort, Dunkelmodus und Updates in einem eigenen Fenster. Mit **Nach Updates suchen …** prüfst du direkt, ob es eine neue Version gibt. Der Befehl ist auch über das **…**-Menü erreichbar.
 
 <p align="center">
-  <img src="docs/images/settings.png" width="480" alt="Mac Screen – Einstellungen mit Autostart, Standort für die Sonnenzeiten, täglicher Update-Suche und Zeitpunkt der letzten Prüfung">
+  <img src="docs/images/settings.png" width="480" alt="Mac Screen – Einstellungen mit Autostart, Standort, Dunkelmodus bei Sonnenuntergang und täglicher Update-Suche">
 </p>
 
 Mac Screen prüft standardmäßig alle 24 Stunden die neueste stabile Version auf GitHub. Eine fällige Suche holt die App beim nächsten Start oder Aufwachen nach. Du kannst **Täglich nach Updates suchen** ausschalten und weiterhin manuell suchen. Jede manuelle Suche startet den 24-Stunden-Abstand neu, auch wenn GitHub nicht erreichbar war.
@@ -43,6 +44,12 @@ Mac Screen prüft standardmäßig alle 24 Stunden die neueste stabile Version au
 Bei einer neuen Version erscheint oben im Menü ein **Update**-Hinweis. Klicke darauf, um die Änderungen anzusehen. Erst mit **Installieren und neu starten** wird das Update geladen und installiert. Dabei endet eine laufende Wachhalte-Sitzung. Deine Einstellungen bleiben erhalten.
 
 Die App prüft die Ed25519-Signatur des ZIPs vor dem Entpacken. Eine fehlende oder ungültige Signatur verhindert die Installation. Mac Screen prüft auch die lokal installierte Version, die App-Kennung und den eingebetteten Prüfschlüssel. Bei einem fehlgeschlagenen Neustart versucht die App, die vorherige Version wiederherzustellen. Das Update benötigt Schreibzugriff auf den Installationsordner. Wenn du noch Version 1.0 hast, [lade die aktuelle App einmal manuell herunter](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip).
+
+## Dunkelmodus bei Sonnenuntergang
+
+Aktiviere **Dunkelmodus bei Sonnenuntergang** direkt im Menü oder unter **Einstellungen → Sonnenzeiten**. Erlaube Mac Screen auf Nachfrage, „System Events“ zu steuern. Die Freigabe kannst du später unter **Systemeinstellungen → Datenschutz & Sicherheit → Automation → Mac Screen** ändern.
+
+Die Option ist anfangs ausgeschaltet und arbeitet unabhängig vom Farbfilter. Beim Einschalten und beim Start gleicht Mac Screen das systemweite Erscheinungsbild mit den Sonnenzeiten am eingestellten Standort ab. Nach dem Aufwachen holt die App verpasste Wechsel nach. Wenn du zwischendurch selbst auf Hell oder Dunkel wechselst, bleibt deine Wahl bis zum nächsten Sonnenwechsel erhalten, solange Mac Screen läuft. Beim Ausschalten der Option bleibt das aktuelle Erscheinungsbild bestehen.
 
 ## Sonnenzeiten und Standort
 

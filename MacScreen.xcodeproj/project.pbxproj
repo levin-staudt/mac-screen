@@ -11,10 +11,12 @@
 		01132966B74DAD2794682B25 /* ColorCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF3FAF05D5286472ED7BBBD /* ColorCurve.swift */; };
 		0222B1E88EEB28E25EED558A /* MacScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870357767B0E74D726525A47 /* MacScreenTests.swift */; };
 		0BDCDD6C69060D510D06F411 /* UpdateCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4651110606A9FDF47063A5B3 /* UpdateCheckTests.swift */; };
+		15950F5E8AB64E49233A2AFC /* AppearanceAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44D390885D996484D02C689 /* AppearanceAutomation.swift */; };
 		17CA927BA1DCD61CA258757E /* ScreenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E34EC702081349D6E703AF0B /* ScreenStore.swift */; };
 		1FFF35DE426F605BCC0F2998 /* UpdateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E25C7DDCBEBE3A5845F926B /* UpdateView.swift */; };
 		2B38E414246EDC77D54BB71A /* UpdateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D89DA05EB2731ABC49E792 /* UpdateStore.swift */; };
 		3A276076282639273D193DC8 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D8C9D6E8FB1C9AA518FBE64 /* Preferences.swift */; };
+		41C2FEFEE238C45EBB5E303D /* AppearanceAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44D390885D996484D02C689 /* AppearanceAutomation.swift */; };
 		45D08449D1E63F2F94CCC9D4 /* UpdatePublicKey.txt in Resources */ = {isa = PBXBuildFile; fileRef = BE88B663AE15B0F1B2086AD4 /* UpdatePublicKey.txt */; };
 		4DF4E26C3FFBAFB92D085452 /* MacScreenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000547D47C98807452940FCF /* MacScreenApp.swift */; };
 		599F3B8005973FFEE3DBA111 /* ColorCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF3FAF05D5286472ED7BBBD /* ColorCurve.swift */; };
@@ -37,6 +39,7 @@
 		DCEA4D3E6D6D469A9C4547A0 /* SolarCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C500A902A33C2B3B12EBF0 /* SolarCycle.swift */; };
 		E27164FDE01776A2F03E158F /* SolarCycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C500A902A33C2B3B12EBF0 /* SolarCycle.swift */; };
 		EF8EDEF631C224C3051EC184 /* UpdateRelease.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049C292AE99E7A0B306C6DF0 /* UpdateRelease.swift */; };
+		FEB56623333439DBBEFA4E26 /* AppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F21EBBE8F6DF16951745E98 /* AppearanceTests.swift */; };
 		FF437FAE92039BDBE1089700 /* FirstLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9061F26548769A6AC8D48DF1 /* FirstLaunch.swift */; };
 /* End PBXBuildFile section */
 
@@ -49,6 +52,7 @@
 		2D8C9D6E8FB1C9AA518FBE64 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		2DF3FAF05D5286472ED7BBBD /* ColorCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorCurve.swift; sourceTree = "<group>"; };
 		4651110606A9FDF47063A5B3 /* UpdateCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckTests.swift; sourceTree = "<group>"; };
+		4F21EBBE8F6DF16951745E98 /* AppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceTests.swift; sourceTree = "<group>"; };
 		5E25C7DDCBEBE3A5845F926B /* UpdateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateView.swift; sourceTree = "<group>"; };
 		68C500A902A33C2B3B12EBF0 /* SolarCycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCycle.swift; sourceTree = "<group>"; };
 		7EA26E04C88885EDBF6159C2 /* PowerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerSession.swift; sourceTree = "<group>"; };
@@ -63,7 +67,9 @@
 		CD960A6548D644173BEF94FB /* FirstLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstLaunchTests.swift; sourceTree = "<group>"; };
 		E34EC702081349D6E703AF0B /* ScreenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenStore.swift; sourceTree = "<group>"; };
 		E4319FF0ED56F9AE0CC59EF9 /* UpdateChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecks.swift; sourceTree = "<group>"; };
+		E552FF2BE21D493AF6511723 /* MacScreen.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacScreen.entitlements; sourceTree = "<group>"; };
 		F1B7C2FA576E050712BC4DFC /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		F44D390885D996484D02C689 /* AppearanceAutomation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceAutomation.swift; sourceTree = "<group>"; };
 		FC30BA4D219F4F0EAB55F453 /* UpdateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateTests.swift; sourceTree = "<group>"; };
 		FC5C5DE3829F9EB0662EAEAC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -80,6 +86,7 @@
 		6D0730B60B2BDEEA5FBE4E86 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				4F21EBBE8F6DF16951745E98 /* AppearanceTests.swift */,
 				CD960A6548D644173BEF94FB /* FirstLaunchTests.swift */,
 				870357767B0E74D726525A47 /* MacScreenTests.swift */,
 				4651110606A9FDF47063A5B3 /* UpdateCheckTests.swift */,
@@ -123,6 +130,7 @@
 		BD809F24D9720E6C1C9548D1 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				F44D390885D996484D02C689 /* AppearanceAutomation.swift */,
 				99268B852648F9366A8533B4 /* DisplayFilter.swift */,
 				227B198327E0C1FA535034B7 /* LocationRequest.swift */,
 				7EA26E04C88885EDBF6159C2 /* PowerSession.swift */,
@@ -136,6 +144,7 @@
 			isa = PBXGroup;
 			children = (
 				FC5C5DE3829F9EB0662EAEAC /* AppIcon.icon */,
+				E552FF2BE21D493AF6511723 /* MacScreen.entitlements */,
 				BE88B663AE15B0F1B2086AD4 /* UpdatePublicKey.txt */,
 				2F7E8793E8C492454A21038F /* App */,
 				77E8DFE83467BE32AC69892F /* Models */,
@@ -256,6 +265,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				41C2FEFEE238C45EBB5E303D /* AppearanceAutomation.swift in Sources */,
+				FEB56623333439DBBEFA4E26 /* AppearanceTests.swift in Sources */,
 				01132966B74DAD2794682B25 /* ColorCurve.swift in Sources */,
 				FF437FAE92039BDBE1089700 /* FirstLaunch.swift in Sources */,
 				861BD6C844481685982D912B /* FirstLaunchTests.swift in Sources */,
@@ -275,6 +286,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15950F5E8AB64E49233A2AFC /* AppearanceAutomation.swift in Sources */,
 				599F3B8005973FFEE3DBA111 /* ColorCurve.swift in Sources */,
 				6503DC86D9FF0108847FD1CC /* ControlPanel.swift in Sources */,
 				9FD127F2ED7FFD29DD1508B3 /* DisplayFilter.swift in Sources */,
@@ -302,9 +314,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MacScreen/MacScreen.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Mac Screen verwendet „System Events“, um macOS bei Sonnenuntergang auf Dunkel und bei Sonnenaufgang auf Hell zu stellen.";
 				INFOPLIST_KEY_NSLocationUsageDescription = "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -369,7 +383,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -383,7 +397,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.3.4;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -413,9 +427,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MacScreen/MacScreen.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Mac Screen verwendet „System Events“, um macOS bei Sonnenuntergang auf Dunkel und bei Sonnenaufgang auf Hell zu stellen.";
 				INFOPLIST_KEY_NSLocationUsageDescription = "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac.";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -465,7 +481,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -485,7 +501,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.3.4;
+				MARKETING_VERSION = 1.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

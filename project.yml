@@ -9,8 +9,8 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
     GENERATE_INFOPLIST_FILE: YES
-    MARKETING_VERSION: "1.3.4"
-    CURRENT_PROJECT_VERSION: 8
+    MARKETING_VERSION: "1.4.0"
+    CURRENT_PROJECT_VERSION: 9
 targets:
   MacScreen:
     type: application
@@ -21,6 +21,8 @@ targets:
         PRODUCT_NAME: Mac Screen
         PRODUCT_MODULE_NAME: MacScreen
         PRODUCT_BUNDLE_IDENTIFIER: de.levin.MacScreen
+        CODE_SIGN_ENTITLEMENTS: MacScreen/MacScreen.entitlements
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "Mac Screen verwendet „System Events“, um macOS bei Sonnenuntergang auf Dunkel und bei Sonnenaufgang auf Hell zu stellen."
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_NSLocationUsageDescription: "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Mac Screen berechnet mit deinem ungefähren Standort Sonnenaufgang und Sonnenuntergang auf diesem Mac."
@@ -33,6 +35,7 @@ targets:
       - Tests
       - MacScreen/Models
       - MacScreen/Services/PowerSession.swift
+      - MacScreen/Services/AppearanceAutomation.swift
       - MacScreen/Services/UpdateInstaller.swift
       - MacScreen/Services/UpdateChecks.swift
     settings:
