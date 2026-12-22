@@ -71,5 +71,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return alert.runModal() == .alertFirstButtonReturn
     }
 
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        store.updates.restarting ? .terminateCancel : .terminateNow
+    }
+
     func applicationWillTerminate(_ notification: Notification) { store.shutdown() }
 }

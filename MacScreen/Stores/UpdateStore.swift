@@ -18,6 +18,11 @@ final class UpdateStore {
         }
     }
 
+    var restarting: Bool {
+        if case .restarting = state { return true }
+        return false
+    }
+
     func close() {
         if !busy { state = .idle }
     }
@@ -35,21 +40,6 @@ final class UpdateStore {
         }
     }
 
-    private func relaunch(_ url: URL) async throws {
-        let config = NSWorkspace.OpenConfiguration()
-        config.createsNewApplicationInstance = true
-        let app = try await NSWorkspace.shared.openApplication(at: url, configuration: config)
-        guard app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { throw UpdateError.restart }
-        // Launch Services can return before the new process completes startup.
-        for _ in 0..<100 {
-            if app.isTerminated { throw UpdateError.restart }
-            if app.isFinishedLaunching { return }
-            try await Task.sleep(for: .milliseconds(100))
-        }
-        app.terminate()
-        throw UpdateError.restart
-    }
-
     func install(from store: ScreenStore) {
         guard !busy, let release = checks.available else { return }
         state = .downloading
@@ -65,12 +55,13 @@ final class UpdateStore {
                 let deadline = store.power.end
                 store.shutdown()
                 do {
-                    try await update.install(relaunch: relaunch)
+                    try await update.install(relaunch: StagedUpdate.relaunch)
                 } catch {
                     store.opened()
                     if wasActive { store.power.start(until: deadline, display: store.prefs.display) }
                     throw error
                 }
+                state = .idle
                 NSApp.terminate(nil)
             } catch {
                 state = .failed(error.localizedDescription)

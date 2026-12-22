@@ -72,4 +72,44 @@ struct UpdateTests {
         #expect(installed == Data((restartSucceeds ? "new" : "old").utf8))
         #expect(!fm.fileExists(atPath: staging.path))
     }
+
+    @Test func rejectsSameVersionAndDowngradeBeforeExtraction() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appending(path: UUID().uuidString)
+        let app = root.appending(path: "Mac Screen.app")
+        defer { try? fm.removeItem(at: root) }
+        try fm.createDirectory(at: app.appending(path: "Contents"), withIntermediateDirectories: true)
+        try PropertyListSerialization.data(fromPropertyList: ["CFBundleShortVersionString": "1.5.0"],
+                                           format: .xml, options: 0)
+            .write(to: app.appending(path: "Contents/Info.plist"))
+        let key = Curve25519.Signing.PrivateKey()
+        let installer = UpdateInstaller(target: app, publicKey: key.publicKey.rawRepresentation)
+        let data = Data("test".utf8)
+        let signature = try key.signature(for: data)
+        for version in ["1.4.0", "1.5.0", "1.5"] {
+            do {
+                _ = try installer.stage(data, signature: signature, version: version)
+                Issue.record("Unexpected downgrade")
+            } catch UpdateError.invalidApp {}
+        }
+    }
+
+    @Test @MainActor func changedTargetIsLeftUntouched() async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appending(path: UUID().uuidString)
+        let app = root.appending(path: "Mac Screen.app")
+        let staging = root.appending(path: "Staging")
+        defer { try? fm.removeItem(at: root) }
+        try fm.createDirectory(at: staging, withIntermediateDirectories: true)
+        try fm.createDirectory(at: app.appending(path: "Contents"), withIntermediateDirectories: true)
+        let info = app.appending(path: "Contents/Info.plist")
+        try Data("changed".utf8).write(to: info)
+        let update = StagedUpdate(target: app, directory: staging, originalInfo: Data("old".utf8))
+        do {
+            try await update.install { _ in Issue.record("Unexpected restart") }
+            Issue.record("Replaced changed target")
+        } catch UpdateError.invalidApp {}
+        #expect(try Data(contentsOf: info) == Data("changed".utf8))
+        #expect(!fm.fileExists(atPath: staging.path))
+    }
 }

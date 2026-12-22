@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 struct UpdateInstaller: Sendable {
     let target: URL
@@ -36,6 +36,11 @@ struct UpdateInstaller: Sendable {
               try target.resourceValues(forKeys: [.volumeIsReadOnlyKey]).volumeIsReadOnly != true else {
             throw UpdateError.notWritable
         }
+        let local = try Data(contentsOf: target.appending(path: "Contents/Info.plist"))
+        let metadata = try PropertyListSerialization.propertyList(from: local, format: nil) as? [String: Any]
+        guard let localVersion = metadata?["CFBundleShortVersionString"] as? String,
+              let current = AppVersion(localVersion), let candidate = AppVersion(version),
+              candidate > current else { throw UpdateError.invalidApp }
         // Keep the staging area on the same volume so the final exchange is atomic.
         let directory = try files.url(for: .itemReplacementDirectory, in: .userDomainMask,
                                       appropriateFor: target, create: true)
@@ -47,14 +52,18 @@ struct UpdateInstaller: Sendable {
             try run("/usr/bin/codesign", ["--verify", "--strict", "--deep", "--all-architectures", app.path])
             let plist = try Data(contentsOf: app.appending(path: "Contents/Info.plist"))
             let info = try PropertyListSerialization.propertyList(from: plist, format: nil) as? [String: Any]
-            guard info?["CFBundleIdentifier"] as? String == "de.levin.MacScreen",
+            let nextKey = try String(contentsOf: app.appending(path: "Contents/Resources/UpdatePublicKey.txt"),
+                                     encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard Data(base64Encoded: nextKey) == publicKey,
+                  metadata?["CFBundleIdentifier"] as? String == info?["CFBundleIdentifier"] as? String,
+                  info?["CFBundleIdentifier"] as? String == "de.levin.MacScreen",
                   info?["CFBundleShortVersionString"] as? String == version,
                   info?["CFBundleExecutable"] as? String == "Mac Screen",
                   let minimum = info?["LSMinimumSystemVersion"] as? String,
                   let required = AppVersion(minimum),
                   let installed = AppVersion(ProcessInfo.processInfo.operatingSystemVersion.versionString),
                   installed >= required else { throw UpdateError.invalidApp }
-            return StagedUpdate(target: target, directory: directory)
+            return StagedUpdate(target: target, directory: directory, originalInfo: local)
         } catch {
             try? files.removeItem(at: directory)
             throw error
@@ -78,11 +87,44 @@ private extension OperatingSystemVersion {
 struct StagedUpdate: Sendable {
     let target: URL
     let directory: URL
+    // A user may replace the installed bundle while a restart prompt is open.
+    private let originalInfo: Data?
+
+    init(target: URL, directory: URL, originalInfo: Data? = nil) {
+        self.target = target
+        self.directory = directory
+        self.originalInfo = originalInfo
+    }
+
     private var replacement: URL { directory.appending(path: "Mac Screen.app") }
+
+    @MainActor
+    static func relaunch(_ url: URL) async throws {
+        let config = NSWorkspace.OpenConfiguration()
+        config.createsNewApplicationInstance = true
+        let app = try await NSWorkspace.shared.openApplication(at: url, configuration: config)
+        guard app.processIdentifier != ProcessInfo.processInfo.processIdentifier,
+              app.bundleURL?.standardizedFileURL.path == url.standardizedFileURL.path else {
+            throw UpdateError.restart
+        }
+        // Launch Services can return before the new process completes startup.
+        for _ in 0..<100 {
+            if app.isTerminated { throw UpdateError.restart }
+            if app.isFinishedLaunching { return }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        app.terminate()
+        throw UpdateError.restart
+    }
 
     @MainActor
     func install(relaunch: (URL) async throws -> Void) async throws {
         let files = FileManager.default
+        if let originalInfo,
+           (try? Data(contentsOf: target.appending(path: "Contents/Info.plist"))) != originalInfo {
+            try? files.removeItem(at: directory)
+            throw UpdateError.invalidApp
+        }
         guard renamex_np(target.path, replacement.path, UInt32(RENAME_SWAP)) == 0 else {
             try? files.removeItem(at: directory)
             throw UpdateError.notWritable
