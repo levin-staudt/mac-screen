@@ -12,6 +12,8 @@ for arch in arm64 x86_64; do
 done
 codesign --verify --deep --strict "$app"
 mkdir -p dist
+# Never pair a new archive with the previous release signature.
+rm -f dist/Mac-Screen.zip.sig
 ditto -c -k --norsrc --keepParent "$app" dist/Mac-Screen.zip
 cd dist
 shasum -a 256 Mac-Screen.zip > Mac-Screen.zip.sha256

@@ -4,10 +4,14 @@ struct ControlPanel: View {
     let store: ScreenStore
     @State private var settings = false
 
+    private var details: Bool { settings || store.updates.visible }
+
     var body: some View {
         VStack(spacing: 10) {
             header
-            if settings {
+            if store.updates.visible {
+                UpdateView(store: store)
+            } else if settings {
                 PreferencesView(store: store)
             } else {
                 FilterSection(store: store, settings: $settings)
@@ -24,17 +28,24 @@ struct ControlPanel: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            if settings {
-                action("Zurück", symbol: "chevron.left") { settings = false }
-                    .keyboardShortcut(.cancelAction)
+            if details {
+                action("Zurück", symbol: "chevron.left") {
+                    settings = false
+                    store.updates.close()
+                }
+                .keyboardShortcut(.cancelAction)
+                .disabled(store.updates.busy)
             }
-            Text(settings ? "Einstellungen" : "Mac Screen")
+            Text(store.updates.visible ? "Softwareupdate" : settings ? "Einstellungen" : "Mac Screen")
                 .font(.title3.weight(.semibold))
             Spacer()
-            if !settings {
+            if !details {
                 Menu {
                     Button("Einstellungen …", systemImage: "gearshape") { settings = true }
                         .keyboardShortcut(",")
+                    Button("Nach Updates suchen …", systemImage: "arrow.triangle.2.circlepath") {
+                        store.updates.check()
+                    }
                     Divider()
                     Button("Mac Screen beenden") { NSApplication.shared.terminate(nil) }
                         .keyboardShortcut("q")
@@ -51,7 +62,7 @@ struct ControlPanel: View {
                 .help("Weitere Optionen")
             }
         }
-        .padding(.leading, settings ? 2 : 6)
+        .padding(.leading, details ? 2 : 6)
         .padding(.trailing, 2)
         .padding(.bottom, 2)
     }

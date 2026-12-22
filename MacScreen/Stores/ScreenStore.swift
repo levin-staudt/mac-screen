@@ -4,6 +4,7 @@ import ServiceManagement
 
 @MainActor @Observable
 final class ScreenStore: NSObject {
+    let updates = UpdateStore()
     let power = PowerSession()
     let location = LocationRequest()
     private let filter = DisplayFilter()

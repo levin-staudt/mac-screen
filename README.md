@@ -30,6 +30,12 @@
 > [!IMPORTANT]
 > Die App ist lokal signiert und nicht von Apple notarisiert. macOS kann den ersten Start blockieren. Lies in diesem Fall [Apples Hinweise zum sicheren Öffnen von Apps](https://support.apple.com/de-de/102445). Alternativ kannst du Mac Screen [aus dem Quellcode bauen](#selbst-bauen).
 
+## Updates
+
+Ab Version 1.1 findest du **Nach Updates suchen …** im Menü **…**. Erst beim Anklicken fragt Mac Screen den neuesten stabilen Release auf GitHub ab. Wenn eine neuere Version verfügbar ist, kannst du die Änderungen lesen und **Installieren und neu starten** wählen. Dabei endet eine laufende Wachhalte-Sitzung. Deine Einstellungen bleiben erhalten.
+
+Die App prüft die Ed25519-Signatur des ZIPs vor dem Entpacken. Eine fehlende oder ungültige Signatur verhindert die Installation. Das Update benötigt Schreibzugriff auf den Installationsordner. Wenn du noch Version 1.0 hast, [lade die aktuelle App einmal manuell herunter](https://github.com/levin-staudt/mac-screen/releases/latest/download/Mac-Screen.zip).
+
 ## Sonnenzeiten und Standort
 
 Klicke auf die Zeile mit der nächsten Sonnenzeit, um den Standort zu ändern. Voreingestellt ist **Berlin**. Du kannst Koordinaten eingeben oder den Standort einmalig über macOS bestimmen lassen. Die App speichert die Koordinaten auf deinem Mac und berechnet die Sonnenzeiten lokal.
@@ -72,5 +78,16 @@ xcodebuild test -scheme MacScreen -project MacScreen.xcodeproj \
 ```
 
 Das Skript legt das ZIP und die SHA-256-Prüfsumme in `dist/` ab. Bei Änderungen an der Projektstruktur kannst du das Projekt mit `xcodegen generate` aus [project.yml](project.yml) neu erzeugen.
+
+</details>
+
+<details>
+<summary><strong>Updates veröffentlichen</strong></summary>
+
+1. In <code>project.yml</code> die Versionsnummer und die Buildnummer erhöhen, dann <code>xcodegen generate</code> ausführen.
+2. Tests ausführen und mit <code>./script/package.sh</code> das ZIP erstellen. Anschließend auf dem Signier-Mac <code>swift script/sign-update.swift</code> ausführen.
+3. Das unveränderte ZIP, <code>Mac-Screen.zip.sig</code> und <code>Mac-Screen.zip.sha256</code> gemeinsam in einem stabilen GitHub-Release veröffentlichen. Der Tag muss zur App-Version passen, etwa <code>v1.1.0</code> für <code>1.1.0</code>.
+
+Der private Schlüssel liegt im macOS-Schlüsselbund des Signier-Macs. Die App enthält nur den öffentlichen Schlüssel. Für einen unabhängigen Fork zuerst das GitHub-Repository in <code>UpdateRelease.swift</code> anpassen und mit <code>swift script/sign-update.swift --setup</code> auf dem eigenen Signier-Mac ein Schlüsselpaar einrichten. Die öffentliche Ausgabe gehört vor dem ersten Build in <code>MacScreen/UpdatePublicKey.txt</code>. Bereits verteilte Apps vertrauen nur ihrem eingebauten Schlüssel.
 
 </details>
